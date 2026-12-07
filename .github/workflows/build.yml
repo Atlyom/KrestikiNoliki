@@ -1,11 +1,15 @@
 
-      - name: Align Java version
+
+      - name: Align Java and Kotlin versions
         run: |
           cat > "$RUNNER_TEMP/align-jvm.init.gradle" <<'EOF'
           allprojects {
             tasks.withType(org.gradle.api.tasks.compile.JavaCompile).configureEach {
               sourceCompatibility = '17'
               targetCompatibility = '17'
+            }
+            tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+              kotlinOptions.jvmTarget = '17'
             }
           }
           EOF
