@@ -41,25 +41,24 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - 
       - name: Build APK
         run: |
           cat > "$RUNNER_TEMP/align-jvm.init.gradle" <<'EOF'
           allprojects {
-            tasks.withType(org.gradle.api.tasks.compile.JavaCompile).configureEach {
+            tasks.withType(JavaCompile).configureEach {
               sourceCompatibility = '17'
               targetCompatibility = '17'
             }
-            tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
-              kotlinOptions.jvmTarget = '17'
+            tasks.configureEach {
+              if (name == 'compileDebugKotlin' || name == 'compileReleaseKotlin') {
+                doFirst {
+                  kotlinOptions.jvmTarget = '17'
+                }
+              }
             }
           }
           EOF
 
           cd source/KrestikiNoliki
           gradle -I "$RUNNER_TEMP/align-jvm.init.gradle" assembleDebug
-
-      - name: Upload finished APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: KrestikiNoliki-APK
-          path: source/KrestikiNoliki/app/build/outputs/apk/debug/app-debug.apk
