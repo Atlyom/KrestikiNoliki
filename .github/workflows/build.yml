@@ -44,3 +44,4 @@ jobs:
         with:
           name: KrestikiNoliki-APK
           path: source/KrestikiNoliki/app/build/outputs/apk/debug/app-debug.apk
+
